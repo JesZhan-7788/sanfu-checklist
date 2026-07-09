@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三伏天大作战 · 周计划</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFCF5;
+    --mint:#EAF6EF;
+    --ink:#33424A;
+    --ink-soft:#5C6B72;
+    --coral:#FF6F5E;
+    --coral-soft:#FFE3DF;
+    --ginger:#F5A623;
+    --line:#E4DCC8;
+    --white-grain:#F7F1DE; --white-grain-b:#D8C79B;
+    --black-grain:#4A4A55; --black-grain-b:#33333C;
+    --purple-grain:#B58FD1; --purple-grain-b:#8C63AD;
+    --red-grain:#FF6F5E;   --red-grain-b:#D9483A;
+    --yellow-grain:#FFC93C;--yellow-grain-b:#E0A400;
+    --green-grain:#8BC98A; --green-grain-b:#5FA163;
+    --brown-grain:#A9764C; --brown-grain-b:#835A38;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#F0EAE0 0%, #E7E0D2 100%);
+    font-family:'Noto Sans SC', sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:24px 0;
+  }
+  .page{
+    width:402px;
+    max-width:100%;
+    background:var(--paper);
+    border-radius:28px;
+    box-shadow:0 18px 40px rgba(60,45,20,0.18);
+    position:relative;
+    overflow:hidden;
+    padding:0 0 28px 0;
+  }
+  .tape{
+    position:absolute;
+    height:34px;
+    background:repeating-linear-gradient(135deg, rgba(255,111,94,0.55) 0 10px, rgba(255,143,130,0.55) 10px 20px);
+    opacity:0.85;
+    box-shadow:0 2px 4px rgba(0,0,0,0.08);
+  }
+  .tape.t1{ width:130px; top:-6px; left:14px; transform:rotate(-7deg);}
+  .tape.t2{ width:110px; top:-6px; right:18px; transform:rotate(6deg); background:repeating-linear-gradient(135deg, rgba(139,201,138,0.55) 0 10px, rgba(178,222,177,0.55) 10px 20px);}
+  header{padding:44px 26px 18px;text-align:center;position:relative;}
+  .sun{font-size:30px;display:inline-block;margin-bottom:4px;}
+  h1{
+    font-family:'ZCOOL KuaiLe', sans-serif;
+    font-size:34px;
+    margin:0;
+    color:var(--coral);
+    letter-spacing:2px;
+    text-shadow:2px 2px 0 var(--coral-soft);
+  }
+  .sub{font-family:'Caveat',cursive;font-size:19px;color:var(--ink-soft);margin-top:6px;}
+  .date-badge{
+    display:inline-block;
+    margin-top:10px;
+    background:var(--mint);
+    border:1.5px dashed #A9CDB6;
+    border-radius:20px;
+    padding:5px 16px;
+    font-size:12.5px;
+    color:#3E7050;
+    font-weight:700;
+    letter-spacing:0.5px;
+  }
+  .routine{
+    margin:18px 22px 6px;
+    background:var(--mint);
+    border-radius:20px;
+    padding:16px 16px 14px;
+    border:1.5px solid #DCEEE1;
+  }
+  .routine h2{font-family:'ZCOOL KuaiLe',sans-serif;font-size:17px;margin:0 0 10px 2px;color:#3E7050;}
+  .routine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .routine-item{
+    background:#fff;
+    border-radius:14px;
+    padding:8px 4px 7px;
+    text-align:center;
+    box-shadow:0 2px 0 rgba(0,0,0,0.04);
+  }
+  .routine-item .icon{font-size:20px;display:block;margin-bottom:2px;}
+  .routine-item .label{font-size:11.5px;font-weight:700;color:var(--ink);}
+  .sleep-strip{
+    margin-top:9px;
+    background:#fff;
+    border-radius:14px;
+    padding:8px 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:12.5px;
+    font-weight:700;
+    color:#5C6B72;
+  }
+  .sleep-strip .icon{font-size:16px;}
+  .week-title{
+    margin:22px 22px 10px;
+    font-family:'ZCOOL KuaiLe',sans-serif;
+    font-size:17px;
+    color:var(--coral);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .week-title .stripe{
+    flex:1;
+    height:2px;
+    background:repeating-linear-gradient(90deg,var(--coral) 0 6px,transparent 6px 11px);
+    opacity:0.5;
+  }
+  .day-card{
+    margin:0 22px 12px;
+    border-radius:18px;
+    padding:12px 14px;
+    position:relative;
+    border:1.5px solid rgba(0,0,0,0.05);
+  }
+  .day-top{display:flex;align-items:center;justify-content:space-between;}
+  .day-left{display:flex;align-items:center;gap:9px;}
+  .stamp{
+    width:34px;height:34px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    font-family:'ZCOOL KuaiLe',sans-serif;
+    font-size:13px;
+    border:2px solid rgba(255,255,255,0.7);
+    box-shadow:0 2px 3px rgba(0,0,0,0.12);
+    flex-shrink:0;
+  }
+  .day-name{font-weight:900;font-size:14.5px;color:var(--ink);}
+  .day-date{font-size:11px;color:var(--ink-soft);margin-top:1px;}
+  .color-pill{
+    font-size:11px;
+    font-weight:700;
+    color:#fff;
+    padding:3px 10px;
+    border-radius:12px;
+    white-space:nowrap;
+  }
+  .grains{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap;}
+  .grain-chip{
+    background:rgba(255,255,255,0.75);
+    border-radius:10px;
+    padding:3px 9px;
+    font-size:11.5px;
+    font-weight:600;
+    color:var(--ink);
+    border:1px solid rgba(255,255,255,0.9);
+  }
+  .check-row{
+    margin-top:10px;
+    display:flex;
+    justify-content:space-between;
+    background:rgba(255,255,255,0.55);
+    border-radius:12px;
+    padding:6px 8px;
+  }
+  .check-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:var(--ink-soft);}
+  .check-item input{width:15px;height:15px;accent-color:var(--coral);cursor:pointer;}
+  .c-white{background:var(--white-grain);}
+  .c-white .stamp,.c-white .color-pill{background:var(--white-grain-b);}
+  .c-yellow{background:#FFF6DC;}
+  .c-yellow .stamp,.c-yellow .color-pill{background:var(--yellow-grain-b);}
+  .c-green{background:#EEF7EC;}
+  .c-green .stamp,.c-green .color-pill{background:var(--green-grain-b);}
+  .c-red{background:#FFEAE7;}
+  .c-red .stamp,.c-red .color-pill{background:var(--red-grain-b);}
+  .c-purple{background:#F3EBF8;}
+  .c-purple .stamp,.c-purple .color-pill{background:var(--purple-grain-b);}
+  .c-black{background:#EAEAEE;}
+  .c-black .stamp,.c-black .color-pill{background:var(--black-grain-b);}
+  .c-brown{background:#F3E8DC;}
+  .c-brown .stamp,.c-brown .color-pill{background:var(--brown-grain-b);}
+  footer{
+    margin:14px 22px 0;
+    text-align:center;
+    font-family:'Caveat',cursive;
+    font-size:16px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+  footer .heart{color:var(--coral);}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="tape t1"></div>
+    <div class="tape t2"></div>
+    <header>
+      <span class="sun">☀️🌡️</span>
+      <h1>三伏天大作战</h1>
+      <div class="sub">— 两周计划 · 第 1 周（每周循环）—</div>
+      <div class="date-badge">7/10（明天）开战 · 10点睡 · 7点起</div>
+    </header>
+    <div class="routine">
+      <h2>🍃 每日五件事</h2>
+      <div class="routine-grid">
+        <div class="routine-item"><span class="icon">🍵</span><span class="label">喝热水</span></div>
+        <div class="routine-item"><span class="icon">🧘‍♀️</span><span class="label">八段锦</span></div>
+        <div class="routine-item"><span class="icon">☀️</span><span class="label">晒背</span></div>
+        <div class="routine-item"><span class="icon">🫚</span><span class="label">吃姜</span></div>
+        <div class="routine-item"><span class="icon">🦶</span><span class="label">泡jio</span></div>
+      </div>
+      <div class="sleep-strip"><span class="icon">🌙</span>22:00 入睡 → 07:00 起床，睡满9小时</div>
+    </div>
+    <div class="week-title">🌈 七色谷物周历 <div class="stripe"></div></div>
+    <div class="day-card c-white">
+      <div class="day-top"><div class="day-left"><div class="stamp">白</div><div><div class="day-name">Day 1 · 周五</div><div class="day-date">7/10</div></div></div><div class="color-pill">白色谷物</div></div>
+      <div class="grains"><div class="grain-chip">大米</div><div class="grain-chip">山药</div><div class="grain-chip">白芸豆</div></div>
+      <div class="check-row">
+        <div class="check-item"><input type="checkbox" data-key="d1-water">热水</div><div class="check-item"><input type="checkbox" data-key="d1-qigong">八段锦</div><div class="check-item"><input type="checkbox" data-key="d1-sun">晒背</div><div class="check-item"><input type="checkbox" data-key="d1-ginger">吃姜</div><div class="check-item"><input type="checkbox" data-key="d1-foot">泡脚</div><div class="check-item"><input type="checkbox" data-key="d1-sleep">早睡</div>
+      </div>
+    </div>
+    <div class="day-card c-yellow">
+      <div class="day-top"><div class="day-left"><div class="stamp">黄</div><div><div class="day-name">Day 2 · 周六</div><div class="day-date">7/11</div></div></div><div class="color-pill">黄色谷物</div></div>
+      <div class="grains"><div class="grain-chip">小米</div><div class="grain-chip">黄豆</div><div class="grain-chip">玉米糁</div></div>
+      <div class="check-row">
+        <div class="check-item"><input type="checkbox" data-key="d2-water">热水</div><div class="check-item"><input type="checkbox" data-key="d2-qigong">八段锦</div><div class="check-item"><input type="checkbox" data-key="d2-sun">晒背</div><div class="check-item"><input type="checkbox" data-key="d2-ginger">吃姜</div><div class="check-item"><input type="checkbox" data-key="d2-foot">泡脚</div><div class="check-item"><input type="checkbox" data-key="d2-sleep">早睡</div>
+      </div>
+    </div>
+    <div class="day-card c-green">
+      <div class="day-top"><div class="day-left"><div class="stamp">绿</div><div><div class="day-name">Day 3 · 周日</div><div class="day-date">7/12</div></div></div><div class="color-pill">绿色谷物</div></div>
+      <div class="grains"><div class="grain-chip">绿豆</div><div class="grain-chip">燕麦</div><div class="grain-chip">荞麦</div></div>
+      <div class="check-row">
+        <div class="check-item"><input type="checkbox" data-key="d3-water">热水</div><div class="check-item"><input type="checkbox" data-key="d3-qigong">八段锦</div><div class="check-item"><input type="checkbox" data-key="d3-sun">晒背</div><div class="check-item"><input type="checkbox" data-key="d3-ginger">吃姜</div><div class="check-item"><input type="checkbox" data-key="d3-foot">泡脚</div><div class="check-item"><input type="checkbox" data-key="d3-sleep">早睡</div>
+      </div>
+    </div>
+    <div class="day-card c-red">
+      <div class="day-top"><div class="day-left"><div class="stamp">红</div><div><div class="day-name">Day 4 · 周一</div><div class="day-date">7/13</div></div></div><div class="color-pill">红色谷物</div></div>
+      <div class="grains"><div class="grain-chip">红豆</div><div class="grain-chip">红米</div><div class="grain-chip">高粱米</div></div>
+      <div class="check-row">
+        <div class="check-item"><input type="checkbox" data-key="d4-water">热水</div><div class="check-item"><input type="checkbox" data-key="d4-qigong">八段锦</div><div class="check-item"><input type="checkbox" data-key="d4-sun">晒背</div><div class="check-item"><input type="checkbox" data-key="d4-ginger">吃姜</div><div class="check-item"><input type="checkbox" data-key="d4-foot">泡脚</div><div class="check-item"><input type="checkbox" data-key="d4-sleep">早睡</div>
+      </div>
+    </div>
+    <div class="day-card c-purple">
+      <div class="day-top"><div class="day-left"><div class="stamp">紫</div><div><div class="day-name">Day 5 · 周二</div><div class="day-date">7/14</div></div></div><div class="color-pill">紫色谷物</div></div>
+      <div class="grains"><div class="grain-chip">紫米</div><div class="grain-chip">紫薯</div><div class="grain-chip">血糯米</div></div>
+      <div class="check-row">
+        <div class="check-item"><input type="checkbox" data-key="d5-water">热水</div><div class="check-item"><input type="checkbox" data-key="d5-qigong">八段锦</div><div class="check-item"><input type="checkbox" data-key="d5-sun">晒背</div><div class="check-item"><input type="checkbox" data-key="d5-ginger">吃姜</div><div class="check-item"><input type="checkbox" data-key="d5-foot">泡脚</div><div class="check-item"><input type="checkbox" data-key="d5-sleep">早睡</div>
+      </div>
+    </div>
+    <div class="day-card c-black">
+      <div class="day-top"><div class="day-left"><div class="stamp">黑</div><div><div class="day-name">Day 6 · 周三</div><div class="day-date">7/15</div></div></div><div class="color-pill">黑色谷物</div></div>
+      <div class="grains"><div class="grain-chip">黑米</div><div class="grain-chip">黑豆</div><div class="grain-chip">黑芝麻</div></div>
+      <div class="check-row">
+        <div class="check-item"><input type="checkbox" data-key="d6-water">热水</div><div class="check-item"><input type="checkbox" data-key="d6-qigong">八段锦</div><div class="check-item"><input type="checkbox" data-key="d6-sun">晒背</div><div class="check-item"><input type="checkbox" data-key="d6-ginger">吃姜</div><div class="check-item"><input type="checkbox" data-key="d6-foot">泡脚</div><div class="check-item"><input type="checkbox" data-key="d6-sleep">早睡</div>
+      </div>
+    </div>
+    <div class="day-card c-brown">
+      <div class="day-top"><div class="day-left"><div class="stamp">咖</div><div><div class="day-name">Day 7 · 周四</div><div class="day-date">7/16</div></div></div><div class="color-pill">咖色谷物</div></div>
+      <div class="grains"><div class="grain-chip">糙米</div><div class="grain-chip">大麦</div><div class="grain-chip">薏米</div></div>
+      <div class="check-row">
+        <div class="check-item"><input type="checkbox" data-key="d7-water">热水</div><div class="check-item"><input type="checkbox" data-key="d7-qigong">八段锦</div><div class="check-item"><input type="checkbox" data-key="d7-sun">晒背</div><div class="check-item"><input type="checkbox" data-key="d7-ginger">吃姜</div><div class="check-item"><input type="checkbox" data-key="d7-foot">泡脚</div><div class="check-item"><input type="checkbox" data-key="d7-sleep">早睡</div>
+      </div>
+    </div>
+    <footer>
+      次周直接照抄这张表重复一遍就好啦 <span class="heart">♡</span><br>
+      颜色顺序可以打乱，跟着当天心情选谷物～
+    </footer>
+  </div>
+  <script>
+    (function(){
+      var STORAGE_KEY = 'sanfu-checklist-v1';
+      var boxes = document.querySelectorAll('input[type="checkbox"][data-key]');
+      var saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch(e) {}
+      boxes.forEach(function(box){
+        var key = box.getAttribute('data-key');
+        if (saved[key]) box.checked = true;
+        box.addEventListener('change', function(){
+          saved[key] = box.checked;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch(e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
